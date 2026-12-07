@@ -77,6 +77,7 @@ next build → generate-sitemap.js → searchCache.js
 | `data/siteMetadata.js`        | Global site config (CommonJS `module.exports`)                               |
 | `lib/mdx.js`                  | MDX bundling, frontmatter parsing, file listing                              |
 | `pages/_app.js`               | Theme setup, global state, layout wrapper, Vercel Analytics & Speed Insights |
+| `pages/_document.js`          | HTML shell: favicons, fonts, Cloudflare Web Analytics beacon                 |
 | `next.config.js`              | Security headers, image domains, redirects                                   |
 | `scripts/searchCache.js`      | Algolia index builder                                                        |
 | `scripts/generate-sitemap.js` | XML sitemap generator                                                        |
@@ -109,13 +110,18 @@ Posts select their layout via the frontmatter `layout` field.
 
 Both Vercel components are rendered in `pages/_app.js` and require no configuration beyond deployment on Vercel.
 
-The CSP in `next.config.js` also allows Cloudflare Web Analytics' beacon script
-(`https://static.cloudflareinsights.com` in `script-src`; `connect-src *` already covers its reports to
-`cloudflareinsights.com`). The beacon snippet itself is not added yet: it needs a site token.
+- **Cloudflare Web Analytics** -- cookieless page views and visits, kept 6 months in the Cloudflare
+  dashboard (Analytics & Logs > Web Analytics > johnmathews.is). `pages/_document.js` puts the beacon
+  script at the end of every page's body with the site token (`CF_BEACON_TOKEN`; public by design).
+  Vercel serves the blog, not Cloudflare's proxy, so Cloudflare's automatic injection never reaches it:
+  the snippet is the only way in. The CSP in `next.config.js` allows the script
+  (`https://static.cloudflareinsights.com` in `script-src`); `connect-src *` covers its reports to
+  `cloudflareinsights.com`. Ad blockers and DNS blocklists (the home network's AdGuard among them)
+  block the beacon, so it undercounts.
 
 ## Testing
 
 - Framework: Vitest (`npm run test`)
-- Tests cover: category normalization (`normalizeCategory()`), state reducer, and the CSP allowing
-  Cloudflare Web Analytics (`tests/csp.test.js`)
+- Tests cover: category normalization (`normalizeCategory()`), state reducer, the CSP allowing
+  Cloudflare Web Analytics (`tests/csp.test.js`), and the beacon on every page (`tests/beacon.test.js`)
 - Linting: ESLint + Prettier with pre-commit hook (Husky + lint-staged)
