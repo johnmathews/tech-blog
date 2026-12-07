@@ -1,4 +1,9 @@
 import Document, { Html, Head, Main, NextScript } from 'next/document'
+
+// Cloudflare Web Analytics: cookieless page-view counts, no banner needed. Vercel serves the blog, not
+// Cloudflare's proxy, so Cloudflare cannot inject this itself. The token names the johnmathews.is site
+// in the Cloudflare account; it is public by design (every page carries it).
+const CF_BEACON_TOKEN = '2b627cd767ab4fd3b490b0087e43b5f5'
 class MyDocument extends Document {
   render() {
     return (
@@ -38,6 +43,11 @@ class MyDocument extends Document {
         <body className="w-full bg-gray-100 text-gray-700 antialiased dark:bg-gray-800 dark:font-medium dark:text-gray-200">
           <Main />
           <NextScript />
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}
+          />
         </body>
       </Html>
     )
