@@ -109,8 +109,13 @@ Posts select their layout via the frontmatter `layout` field.
 
 Both Vercel components are rendered in `pages/_app.js` and require no configuration beyond deployment on Vercel.
 
+The CSP in `next.config.js` also allows Cloudflare Web Analytics' beacon script
+(`https://static.cloudflareinsights.com` in `script-src`; `connect-src *` already covers its reports to
+`cloudflareinsights.com`). The beacon snippet itself is not added yet: it needs a site token.
+
 ## Testing
 
 - Framework: Vitest (`npm run test`)
-- Tests cover: category normalization (`normalizeCategory()`) and state reducer
+- Tests cover: category normalization (`normalizeCategory()`), state reducer, and the CSP allowing
+  Cloudflare Web Analytics (`tests/csp.test.js`)
 - Linting: ESLint + Prettier with pre-commit hook (Husky + lint-staged)

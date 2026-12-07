@@ -3,9 +3,11 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 })
 
 // You might need to insert additional domains in script-src if you are using external services
+// static.cloudflareinsights.com: Cloudflare Web Analytics' beacon. It reports to
+// cloudflareinsights.com, which connect-src * already allows.
 const ContentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app platform.twitter.com va.vercel-scripts.com ;
+  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app platform.twitter.com va.vercel-scripts.com https://static.cloudflareinsights.com ;
   style-src 'self' 'unsafe-inline' fonts.googleapis.com ;
   img-src * blob: data:;
   media-src 'none';
