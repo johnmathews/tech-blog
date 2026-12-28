@@ -25,13 +25,9 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import LayoutWrapper from '@/components/LayoutWrapper'
 import Modal from '@/components/Modal'
 import ContextProvider from '@/components/ContextProvider'
-import { ClientReload } from '@/components/ClientReload'
 
 import { useRouter } from 'next/router'
 import KeyboardShortcuts from '@/components/KeyboardShortcuts'
-
-const isDevelopment = process.env.NODE_ENV === 'development'
-const isSocket = process.env.SOCKET
 
 function homeBrewAnalytics(pathname) {
   const url =
@@ -53,7 +49,6 @@ export default function App({ Component, pageProps }) {
       <Head>
         <meta content="width=device-width, initial-scale=1" name="viewport" />
       </Head>
-      {isDevelopment && isSocket && <ClientReload />}
       <Analytics />
       <SpeedInsights />
       <ContextProvider>
