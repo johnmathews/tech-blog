@@ -38,7 +38,10 @@ for full documentation.
 
 ## Search
 
-- **Search box:** Algolia with `@algolia/autocomplete-js` (`components/AutoComplete.js`)
+- **Search box:** Algolia with `@algolia/autocomplete-js` (`components/AutoComplete.js`). The library asks for a
+  render on every keystroke, so the component keeps one React root per panel and renders the results into it
+- **Results:** `components/SearchItem.js` draws each one. The query asks Algolia for only the fields it shows, and
+  for the title with the matching words marked
 - **Build-time indexing:** `scripts/searchCache.js` reads all posts and uploads to Algolia
 
 ## Styling
@@ -122,6 +125,9 @@ Both Vercel components are rendered in `pages/_app.js` and require no configurat
 
 - Framework: Vitest (`npm run test`)
 - Tests cover: category normalization (`normalizeCategory()`), state reducer, the CSP allowing
-  Cloudflare Web Analytics (`tests/csp.test.js`), the beacon on every page (`tests/beacon.test.js`), and
-  the size given to local images in posts (`tests/remarkImgToJsx.test.js`)
+  Cloudflare Web Analytics (`tests/csp.test.js`), the beacon on every page (`tests/beacon.test.js`),
+  the size given to local images in posts (`tests/remarkImgToJsx.test.js`), and the search box
+  (`tests/autoComplete.test.js`)
+- A test that renders a component starts with `// @vitest-environment jsdom`. `vitest.config.js` reads JSX in `.js`
+  files and knows the `@/` import alias
 - Linting: ESLint + Prettier with pre-commit hook (Husky + lint-staged)

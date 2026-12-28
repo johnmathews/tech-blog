@@ -91,7 +91,8 @@ which works the same as before.
 
 ### 3. React 18 to 19
 
-- `ReactDOM.render()` replaced with `createRoot()` in `components/AutoComplete.js`
+- `ReactDOM.render()` replaced with `createRoot()` in `components/AutoComplete.js`. The two take different
+  arguments, so search showed no results until December 2026 (#24)
 - No other breaking changes -- the blog uses the Pages Router, which has a stable API
 
 ### 4. mdx-bundler 8 to 10
