@@ -24,12 +24,9 @@ export default function Autocomplete(props) {
       transformSource({ source }) {
         return {
           ...source,
-          onSelect({ item }) {
-            setSearchState((searchState) => ({
-              // eslint-disable-line no-use-before-define
-              ...searchState,
-              query: item.label,
-            }))
+          // the library fills in the search, then closes the panel: open it again to show the results
+          onSelect({ setIsOpen }) {
+            setIsOpen(true)
           },
         }
       },
@@ -42,6 +39,12 @@ export default function Autocomplete(props) {
     if (!containerRef.current) {
       return undefined
     }
+
+    // The library asks for a render on every keystroke. React needs one root per panel, kept between them.
+    // https://www.algolia.com/doc/ui-libraries/autocomplete/integrations/using-react/
+    let panelRoot = null
+    let panelElement = null
+
     const search = autocomplete({
       container: containerRef.current,
       openOnFocus: true,
@@ -56,20 +59,31 @@ export default function Autocomplete(props) {
       // check the tailwind.css for other overrides for the serach box
       // https://www.algolia.com/doc/ui-libraries/autocomplete/api-reference/autocomplete-js/autocomplete/#param-classnames
       classNames: {
-        item: 'text-lg font-semibold border-2 border-blue-400 py-3 px-1 my-2 ', // each item in the search results
+        item: 'relative text-lg font-semibold border-2 border-blue-400 py-3 px-1 my-2 ', // each item in the search results
         // detachedSearchButtonIcon: "hidden"
         // list: "",
         // panel: "bg-green-500",
         // root: "bg-gray-900", // this is the box you click on, maybe
       },
-      renderer: { createElement, Fragment, render: createRoot },
+      renderer: { createElement, Fragment, render: () => {} },
+      render({ children }, element) {
+        if (panelElement !== element) {
+          panelRoot?.unmount()
+          panelRoot = createRoot(element)
+          panelElement = element
+        }
+        panelRoot.render(children)
+      },
       // number of search results
-      getSources() {
+      getSources({ query }) {
+        // nothing typed yet: 'No posts found' would be wrong
+        if (!query.trim()) return []
         return [
           {
             sourceId: 'id',
             getItemUrl({ item }) {
-              return item.url
+              // not item.url: the index holds a vercel.app address
+              return `/blog/${item.objectID}`
             },
             getItems({ query }) {
               return getAlgoliaResults({
@@ -80,6 +94,8 @@ export default function Autocomplete(props) {
                     query,
                     params: {
                       hitsPerPage: 14,
+                      attributesToRetrieve: ['title', 'date', 'category'],
+                      attributesToHighlight: ['title'],
                     },
                   },
                 ],
@@ -88,6 +104,9 @@ export default function Autocomplete(props) {
             templates: {
               item({ item, components }) {
                 return <SearchItem hit={item} components={components} />
+              },
+              noResults() {
+                return 'No posts found'
               },
             },
           },
@@ -98,8 +117,7 @@ export default function Autocomplete(props) {
       // keyboard nav: https://www.algolia.com/doc/ui-libraries/autocomplete/core-concepts/keyboard-navigation/
       navigator: {
         navigate({ itemUrl }) {
-          const url = new URL(itemUrl)
-          router.push(url.pathname)
+          router.push(itemUrl)
         },
       },
 
@@ -108,6 +126,8 @@ export default function Autocomplete(props) {
 
     return () => {
       search.destroy()
+      // React refuses to unmount a root while it is still rendering another one
+      setTimeout(() => panelRoot?.unmount())
     }
   }, [props])
 
