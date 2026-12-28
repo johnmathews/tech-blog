@@ -51,3 +51,6 @@ public/notebooks/.ipynb_checkpoints/
 
 # screenshots
 *.png
+
+# engineering-team run state (working files, not deliverables)
+.engineering-team/
