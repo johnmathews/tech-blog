@@ -60,9 +60,9 @@ index is out of date. John approves each change.
 ## Results
 
 - **229 policies** are in force on 28 December 2026: 174 decided and 55 leaning.
-- **One question left to ask.** In a trial, a new agent planned an invented app. Its brief didn't mention the
-  policies, but it found them and finished the plan in three minutes. It asked one question: how should
-  reminders arrive? The answer is now a policy.
+- **One question asked, and answered.** In a trial, a new agent planned an invented app. Its brief didn't mention the
+  policies, but it found them and finished the plan in three minutes. Its only question was how reminders
+  should arrive. John answered it: by email first. That is now a policy.
 - **One mistake found.** The same trial showed that the policies were wrong about how a deployment runs database
   migrations. Correcting that meant editing two policies and no projects.
 
