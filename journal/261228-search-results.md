@@ -16,18 +16,26 @@ which takes the element first.
 
 1. The component keeps one React root per results panel and renders into it, as Algolia's guide for React 18
    describes. It works the same with React 19.
-2. Five faults that the empty panel had hidden were fixed too:
+2. Six faults that the empty panel had hidden were fixed too:
    - choosing a recent search threw an error, because it called a function that does not exist
    - matching words were not marked, because the index returns no highlighting unless the query asks for it
    - the "snippet" label never showed, because posts now say `technical.snippet`
-   - dates were almost unreadable in dark mode
+   - dates were almost unreadable in dark mode. The selected row is also a little darker there, for contrast
    - a click near the edge of a result closed the search without opening the post
-3. The query asks for only the fields a result shows, so an answer no longer carries the full text of 14 posts.
+   - Ctrl+Enter or Cmd+Enter opened the post on an old vercel.app address, which is what the index stores. The
+     link now comes from the post's id
+3. A search with no matches says "No posts found". John asked for this.
+4. The query asks for only the fields a result shows, so an answer no longer carries the full text of 14 posts.
 
 ## Tests
 
-`tests/autoComplete.test.js` runs the real search library in jsdom with Algolia's answers faked. All five tests
-fail on the old component with the error visitors got. The colours and the click area were checked in a browser,
+`tests/autoComplete.test.js` runs the real search library in jsdom with Algolia's answers faked. On the old
+component its tests fail with the error visitors got. The colours and the click area were checked in a browser,
 because jsdom has no layout.
 
 The tests can now import components: `vitest.config.js` reads JSX in `.js` files and knows the `@/` alias.
+
+## Known limit
+
+Choosing a recent search closes the panel until Algolia answers, then opens it again. The library does this, and
+on a slow connection it shows.

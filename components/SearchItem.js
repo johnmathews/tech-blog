@@ -22,7 +22,7 @@ export default function SearchItem({ hit, components }) {
   return (
     <a
       id="searchResultCandidate"
-      className="mx-1 after:absolute after:inset-0"
+      className="mx-1 after:absolute after:-inset-0.5"
       href={`/blog/${hit.objectID}`}
     >
       <div className="flex">

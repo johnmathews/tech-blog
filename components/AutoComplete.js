@@ -24,7 +24,7 @@ export default function Autocomplete(props) {
       transformSource({ source }) {
         return {
           ...source,
-          // the library has already put the search in the box: keep the panel open to show its results
+          // the library fills in the search, then closes the panel: open it again to show the results
           onSelect({ setIsOpen }) {
             setIsOpen(true)
           },
@@ -75,12 +75,15 @@ export default function Autocomplete(props) {
         panelRoot.render(children)
       },
       // number of search results
-      getSources() {
+      getSources({ query }) {
+        // nothing typed yet: 'No posts found' would be wrong
+        if (!query) return []
         return [
           {
             sourceId: 'id',
             getItemUrl({ item }) {
-              return item.url
+              // not item.url: the index holds a vercel.app address
+              return `/blog/${item.objectID}`
             },
             getItems({ query }) {
               return getAlgoliaResults({
@@ -91,7 +94,7 @@ export default function Autocomplete(props) {
                     query,
                     params: {
                       hitsPerPage: 14,
-                      attributesToRetrieve: ['title', 'date', 'category', 'url'],
+                      attributesToRetrieve: ['title', 'date', 'category'],
                       attributesToHighlight: ['title'],
                     },
                   },
@@ -102,6 +105,9 @@ export default function Autocomplete(props) {
               item({ item, components }) {
                 return <SearchItem hit={item} components={components} />
               },
+              noResults() {
+                return 'No posts found'
+              },
             },
           },
         ]
@@ -111,8 +117,7 @@ export default function Autocomplete(props) {
       // keyboard nav: https://www.algolia.com/doc/ui-libraries/autocomplete/core-concepts/keyboard-navigation/
       navigator: {
         navigate({ itemUrl }) {
-          const url = new URL(itemUrl)
-          router.push(url.pathname)
+          router.push(itemUrl)
         },
       },
 

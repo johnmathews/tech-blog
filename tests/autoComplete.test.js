@@ -44,8 +44,10 @@ function type(query) {
   input().dispatchEvent(new Event('input', { bubbles: true }))
 }
 
-function press(key) {
-  input().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+function press(key, modifiers) {
+  input().dispatchEvent(
+    new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...modifiers })
+  )
 }
 
 describe('search box', () => {
@@ -104,7 +106,10 @@ describe('search box', () => {
     type('python')
 
     await vi.waitFor(() => expect(results()).toHaveLength(2))
-    expect(search.mock.calls.at(-1)[0][0].params.attributesToHighlight).toEqual(['title'])
+    expect(search.mock.calls.at(-1)[0][0].params).toMatchObject({
+      attributesToHighlight: ['title'],
+      attributesToRetrieve: ['title', 'date', 'category'],
+    })
     expect(results()[0].querySelector('mark').textContent).toBe('Python')
     expect(results()[0].textContent).not.toContain('snippet')
     expect(results()[1].textContent).toContain('snippet')
@@ -119,6 +124,49 @@ describe('search box', () => {
     press('Enter')
 
     await vi.waitFor(() => expect(push).toHaveBeenCalledWith('/blog/wtf-python'))
+  })
+
+  it('opens the post on this site in a new tab with ctrl+enter', async () => {
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null)
+    openSearch()
+    type('python')
+    await vi.waitFor(() => expect(results()).toHaveLength(2))
+
+    press('Enter', { ctrlKey: true })
+
+    await vi.waitFor(() => expect(open).toHaveBeenCalled())
+    expect(open.mock.calls[0][0]).toBe('/blog/powerful-python')
+  })
+
+  it('draws nothing before anything is typed', async () => {
+    openSearch()
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(input()).not.toBeNull()
+    expect(document.querySelector('.aa-Source')).toBeNull()
+
+    type('python')
+    await vi.waitFor(() => expect(results()).toHaveLength(2))
+  })
+
+  it('says so when no post matches', async () => {
+    search.mockImplementation(async () => ({ results: [{ hits: [], nbHits: 0 }] }))
+    openSearch()
+    type('zzqqxx')
+
+    await vi.waitFor(() =>
+      expect(document.querySelector('.aa-Panel')?.textContent).toBe('No posts found')
+    )
+  })
+
+  it('clears the panel when the search box goes away', async () => {
+    openSearch()
+    type('python')
+    await vi.waitFor(() => expect(results()).toHaveLength(2))
+    const panel = document.querySelector('.aa-Panel')
+
+    root.unmount()
+
+    await vi.waitFor(() => expect(panel.childElementCount).toBe(0))
   })
 
   it('searches again for a recent search', async () => {
