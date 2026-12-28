@@ -28,6 +28,7 @@ const KeyboardShortcuts = () => {
   const router = useRouter()
   const [state, dispatch] = useContext(AppContext)
   const stateRef = useRef(state)
+  // eslint-disable-next-line react-hooks/refs -- the key bindings only read it after a key press
   stateRef.current = state
 
   function TOGGLE_MODAL() {

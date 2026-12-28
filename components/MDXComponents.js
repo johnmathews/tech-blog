@@ -1,4 +1,3 @@
-/* eslint-disable react/display-name */
 import { useMemo } from 'react'
 import { getMDXComponent } from 'mdx-bundler/client'
 import Image from './Image'
@@ -35,6 +34,7 @@ export const MDXLayoutRenderer = ({ layout, mdxSource, ...rest }) => {
 
   return (
     <Layout {...rest}>
+      {/* eslint-disable-next-line react-hooks/static-components -- memoised above: a new component only for a new post */}
       <MDXLayout components={MDXComponents} {...rest} />
     </Layout>
   )

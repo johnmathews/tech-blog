@@ -5,7 +5,8 @@ const ThemeSwitch = () => {
   const [mounted, setMounted] = useState(false)
   const { theme, setTheme, resolvedTheme } = useTheme()
 
-  // When mounted on client, now we can show the UI
+  // The server doesn't know the reader's theme, so the icon waits for the second render on the client
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- the pattern next-themes documents
   useEffect(() => setMounted(true), [])
 
   return (

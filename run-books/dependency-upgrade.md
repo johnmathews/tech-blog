@@ -55,7 +55,7 @@ Upgrade in this order to minimize cascading issues:
 ```bash
 npm run dev          # Dev server starts
 npx next build       # Production build completes
-npm run lint         # No lint errors (rewrites files, so read the diff afterwards)
+npm run lint         # No lint errors (rewrites files, so read the diff afterwards; `npx eslint .` only reports)
 npm run test         # Tests pass
 npm audit            # No known vulnerabilities
 ```

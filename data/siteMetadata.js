@@ -20,4 +20,4 @@ const siteMetadata = {
 }
 
 // do not convert this to an ES module
-module.exports = siteMetadata // eslint-disable-line
+module.exports = siteMetadata
