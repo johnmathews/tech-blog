@@ -1,7 +1,3 @@
-const withBundleAnalyzer = require('@next/bundle-analyzer')({
-  enabled: process.env.ANALYZE === 'true',
-})
-
 // You might need to insert additional domains in script-src if you are using external services
 // static.cloudflareinsights.com: Cloudflare Web Analytics' beacon. It reports to
 // cloudflareinsights.com, which connect-src * already allows.
@@ -54,7 +50,7 @@ const securityHeaders = [
   },
 ]
 
-module.exports = withBundleAnalyzer({
+module.exports = {
   async redirects() {
     return [
       {
@@ -88,10 +84,10 @@ module.exports = withBundleAnalyzer({
   serverExternalPackages: ['mdx-bundler', 'esbuild'],
   outputFileTracingRoot: __dirname,
   reactStrictMode: true,
+  // `next dev` would otherwise write an AGENTS.md. This repository has CLAUDE.md and its own upgrade run book
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
-  eslint: {
-    dirs: ['pages', 'components', 'lib', 'layouts', 'scripts'],
-  },
   async headers() {
     return [
       {
@@ -100,7 +96,10 @@ module.exports = withBundleAnalyzer({
       },
     ]
   },
-  images: { domains: ['picsum.photos', 'flagcdn.com'], formats: ['image/avif', 'image/webp'] },
+  images: {
+    remotePatterns: [new URL('https://picsum.photos/**'), new URL('https://flagcdn.com/**')],
+    formats: ['image/avif', 'image/webp'],
+  },
   turbopack: {
     rules: {
       '*.svg': {
@@ -109,12 +108,4 @@ module.exports = withBundleAnalyzer({
       },
     },
   },
-  webpack: (config) => {
-    config.module.rules.push({
-      test: /\.svg$/,
-      use: ['@svgr/webpack'],
-    })
-
-    return config
-  },
-})
+}

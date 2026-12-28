@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal blog for johnmathews.is -- a Next.js 15 (Pages Router) application with MDX content, Algolia search, and
+Personal blog for johnmathews.is -- a Next.js 16 (Pages Router) application with MDX content, Algolia search, and
 keyboard-driven navigation. Deployed on Vercel. Uses React 19 and Tailwind CSS v4.
 
 ## Commands
@@ -29,7 +29,7 @@ npm run buildSearchIndex # Update Algolia index only
 npm run buildSitemap     # Generate sitemap only
 
 # Analysis
-npm run analyze      # Bundle size analysis (sets ANALYZE=true)
+npm run analyze      # Bundle sizes in the browser, on http://localhost:4000
 ```
 
 ## Architecture
@@ -119,9 +119,9 @@ not set.
     Check: `gh api "repos/johnmathews/tech-blog/commits/main/status" --jq '.state'`, then load the site
   - preview: Vercel deploys every pull request, behind the Vercel login. Check: `gh pr checks <number>`
 
-There is no GitHub Actions workflow, so the tests and lint run only in the pre-commit hook. Run them, and
-`npx next build`, before opening a pull request. Do not run `npm run build` locally: it uploads to the live
-Algolia index, in any folder, whenever `.envrc` has put the keys in the shell.
+There is no GitHub Actions workflow and `next build` does not lint, so the tests and lint run only in the
+pre-commit hook. Run them, and `npx next build`, before opening a pull request. Do not run `npm run build` locally:
+it uploads to the live Algolia index, in any folder, whenever `.envrc` has put the keys in the shell.
 
 ## Documentation
 
@@ -131,3 +131,4 @@ Algolia index, in any folder, whenever `.envrc` has put the keys in the shell.
 - `docs/keyboard-shortcuts.md` -- keyboard shortcut implementation details
 - `run-books/dependency-upgrade.md` -- step-by-step upgrade process
 - `journal/` -- dated development journal entries
+- `node_modules/next/dist/docs/` -- the Next.js docs for the installed version
