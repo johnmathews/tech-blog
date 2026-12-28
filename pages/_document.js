@@ -7,7 +7,8 @@ const CF_BEACON_TOKEN = '2b627cd767ab4fd3b490b0087e43b5f5'
 class MyDocument extends Document {
   render() {
     return (
-      <Html lang="en" className="scroll-smooth">
+      // data-scroll-behavior: Next.js jumps to the top of a new page. Without it, it would scroll there smoothly
+      <Html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
         <Head>
           <link rel="apple-touch-icon" sizes="76x76" href="/static/favicons/apple-touch-icon.png" />
           <link

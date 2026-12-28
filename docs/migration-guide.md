@@ -1,7 +1,7 @@
-# Migration Guide: Next.js 15 + React 19 + Tailwind v4
+# Migration Guide: Next.js, React and Tailwind
 
-This document records the major dependency upgrade performed in April 2026 and serves as a
-reference for future upgrades. [December 2026 update](#december-2026-update) covers the overrides in
+This document records the major dependency upgrades and serves as a reference for future ones. The first part is the
+upgrade of April 2026. [December 2026 update](#december-2026-update) covers Next.js 16, linting and the overrides in
 `package.json`.
 
 ## Version Changes
@@ -140,14 +140,39 @@ After a major upgrade, verify:
 
 ## December 2026 update
 
-Every dependency moved to its newest version within the existing ranges, and Next.js to 15.5.31. These
-changes needed more than that:
+Every dependency moved to its newest version within the existing ranges. These changes needed more than that:
 
 | Package    | Before | After   | Notes                                                                    |
 | ---------- | ------ | ------- | ------------------------------------------------------------------------ |
 | image-size | 1.2    | 2.4     | Takes the file's bytes, not its path; see `lib/remark-img-to-jsx.js`     |
 | katex      | 0.16   | 0.18    | Now a direct dependency, because `pages/_app.js` imports its stylesheet  |
 | sharp      | 0.33   | removed | Nothing imports it. Next.js installs its own copy for image optimisation |
+
+### Next.js 15 to 16
+
+From 15.5.31 to 16.5.3, because security releases for 15 end on 31 January 2027.
+
+| Setting                     | Change                                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------- |
+| `webpack`                   | Removed: it makes a Turbopack build fail. `turbopack.rules` already loads SVG files         |
+| `eslint`                    | Removed: `next build` no longer lints                                                       |
+| `images.domains`            | Replaced by `images.remotePatterns`, for the same two sites                                 |
+| `agentRules`                | `false`, so that `next dev` doesn't write an `AGENTS.md`                                    |
+| `experimental.agentUpgrade` | `false`: its reminders write to `AGENTS.md` too, and can stop a build that an agent runs    |
+| `data-scroll-behavior`      | Added to `<html>` in `pages/_document.js`, to keep opening a new page at the top            |
+| `tsconfig.json`             | `moduleResolution` is `bundler` and `jsx` is `react-jsx`. Next.js makes both changes itself |
+| `next-env.d.ts`             | Ignored by git, because `next dev` and `next build` write different versions of it          |
+| `npm run analyze`           | Runs `next analyze`. `@next/bundle-analyzer` works only with webpack, so it is gone         |
+
+The new defaults for images (quality 75 only, no 16 pixel size, a 4 hour cache) change nothing: every image already
+uses quality 75, and none is that small.
+
+The text, links, images, metadata and data of all 560 pages are the same as on version 15. A page loads about 7% more
+JavaScript (327 kB in place of 305 kB for `/posts`), because Turbopack splits the files differently.
+
+Readers need Chrome 111, Edge 111, Firefox 111 or Safari 16.4, all from March 2023, or newer. In an older browser the
+text stays readable, but the scripts may not load, and then search, the menu, the theme button and the shortcuts don't
+work.
 
 ### Linting
 
@@ -164,15 +189,14 @@ ESLint moved from 8 to 10, and `eslint-config-next` from 15 to 16. ESLint 9 has 
 
 Some packages pin an old version of a dependency. The `overrides` field in `package.json` replaces it:
 
-| Override                                        | Pinned by                 | Remove when                                                      |
-| ----------------------------------------------- | ------------------------- | ---------------------------------------------------------------- |
-| `katex` (same version as the direct one)        | rehype-katex, remark-math | both accept katex 0.18                                           |
-| `postcss` under `next` (same as the direct one) | next                      | next depends on postcss 8.5.23 or newer                          |
-| `postcss-selector-parser`                       | @tailwindcss/typography   | it depends on 6.1.6 or newer                                     |
-| `uuid`                                          | mdx-bundler               | it depends on uuid 11.1.1 or newer                               |
-| `toml`                                          | remark-mdx-frontmatter 4  | mdx-bundler uses remark-mdx-frontmatter 6, which has no `toml`   |
-| `prismjs`                                       | refractor 3               | the notebook viewer uses refractor 5 or newer                    |
-| `css-select` and `css-what`                     | svgo 3                    | @svgr/webpack uses an svgo that depends on css-what 8.1 or newer |
+| Override                                 | Pinned by                 | Remove when                                                      |
+| ---------------------------------------- | ------------------------- | ---------------------------------------------------------------- |
+| `katex` (same version as the direct one) | rehype-katex, remark-math | both accept katex 0.18                                           |
+| `postcss-selector-parser`                | @tailwindcss/typography   | it depends on 6.1.6 or newer                                     |
+| `uuid`                                   | mdx-bundler               | it depends on uuid 11.1.1 or newer                               |
+| `toml`                                   | remark-mdx-frontmatter 4  | mdx-bundler uses remark-mdx-frontmatter 6, which has no `toml`   |
+| `prismjs`                                | refractor 3               | the notebook viewer uses refractor 5 or newer                    |
+| `css-select` and `css-what`              | svgo 3                    | @svgr/webpack uses an svgo that depends on css-what 8.1 or newer |
 
 The katex override matters for more than security. KaTeX 0.18 renamed its CSS classes, so the version that
 generates the HTML must match the version that supplies the stylesheet.

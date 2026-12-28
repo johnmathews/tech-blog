@@ -71,6 +71,12 @@ The tests render no pages. Comparing the generated HTML covers every post at onc
 2. Build after the upgrade.
 3. Compare the `.html` files, ignoring the `buildId` and the hashed names under `/_next/static/`.
 
+A major version of Next.js changes the script tags of every page. Compare the visible text, the elements with their
+attributes, the `<title>`, `<meta>` and `<link>` tags, and the JSON in `__NEXT_DATA__` instead. Change one page by
+hand first, to see that the comparison reports it.
+
+Then run both builds with `npx next start -p <port>` and compare screenshots of the same page.
+
 Look at each page that differs in a browser, in light and dark mode.
 
 ### Visual verification
@@ -147,5 +153,8 @@ The main branch remains untouched throughout.
    new entry in `overrides` rules it out. `npm ls <package>` then reports it as `invalid`. Delete that entry
    from `package-lock.json` and its folder from `node_modules`, then run `npm install`.
 
-6. **Stale references.** After removing a feature (e.g., chatbot), search for
+6. **Defaults that change what readers see.** Read the upgrade guide for these too: Next.js 16 changed how a page
+   change scrolls, and the generated pages did not show it.
+
+7. **Stale references.** After removing a feature (e.g., chatbot), search for
    remaining references: menu items, keyboard shortcuts, nav links, CLAUDE.md.

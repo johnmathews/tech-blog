@@ -1,6 +1,6 @@
 # Pro Blog
 
-Personal technical blog at [johnmathews.is](https://johnmathews.is), built with Next.js 15 (Pages Router), React 19,
+Personal technical blog at [johnmathews.is](https://johnmathews.is), built with Next.js 16 (Pages Router), React 19,
 Tailwind CSS v4 and MDX.
 
 ## Local development

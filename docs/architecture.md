@@ -2,7 +2,7 @@
 
 ## Overview
 
-Next.js 15 (Pages Router) blog with MDX content, Algolia search, and keyboard-driven navigation.
+Next.js 16 (Pages Router) blog with MDX content, Algolia search, and keyboard-driven navigation.
 Deployed on Vercel. Uses React 19 and Tailwind CSS v4.
 
 ## Content Pipeline
@@ -66,8 +66,14 @@ Key CSS files:
 
 ## Dev Server
 
-Uses Turbopack for development: `next dev --turbopack`. SVG loading is configured for both
-Turbopack (`turbopack.rules` in `next.config.js`) and webpack (production builds).
+Turbopack, the default in Next.js 16, runs both `next dev` and `next build`. `turbopack.rules` in `next.config.js`
+loads SVG files as components. A `webpack` setting there makes the build fail.
+
+`next dev` writes to `.next/dev` and `next build` to `.next`, so the two can run at once. Both rewrite
+`next-env.d.ts`, so git ignores it.
+
+In development the browser refuses `_clientMiddlewareManifest.js`: Next.js sends it with the wrong file type, and the
+site's `nosniff` header is strict about that. It has no effect, because the site has no middleware.
 
 ## Build Pipeline
 
@@ -99,6 +105,9 @@ next build → generate-sitemap.js → searchCache.js
 - `pages/blog/[...slug].js` -- catch-all route for individual blog posts
 - `pages/*.js` -- collection/category pages (posts, engineering, snippets, etc.)
 - `pages/index.js` -- landing page (uses different layout, no sidebar)
+
+`pages/_document.js` sets `scroll-smooth`, for links within a page, and `data-scroll-behavior="smooth"`, which makes
+Next.js jump to the top of a new page. Without the second, every page change scrolls up visibly.
 
 ## Layout Components
 
@@ -141,6 +150,7 @@ Both Vercel components are rendered in `pages/_app.js` and require no configurat
   files and knows the `@/` import alias
 - `tests/scripts.test.js` checks that the source files, and the scripts behind npm commands, use only packages that
   `package.json` declares
+- `tests/document.test.js` checks that a new page opens at the top
 - `tests/sitemapRoute.test.js` checks how a file path becomes a sitemap address
 - `tests/eslintConfig.test.js` checks that `eslint.config.mjs` still reports a problem from each set of rules
 - Linting: ESLint + Prettier. `npm run lint` covers the whole repository, and the pre-commit hook (Husky +
