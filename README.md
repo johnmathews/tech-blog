@@ -1,45 +1,47 @@
 # Pro Blog
 
-Personal technical blog at [johnmathews.is](https://johnmathews.is) — built with Next.js 13 (Pages Router), Tailwind CSS, and MDX.
+Personal technical blog at [johnmathews.is](https://johnmathews.is), built with Next.js 15 (Pages Router), React 19,
+Tailwind CSS v4 and MDX.
 
 ## Local development
 
 ```bash
+npm ci             # Install the locked dependencies (Node 22, see .nvmrc)
 npm run dev        # Next.js dev server
-npm run start      # Dev server with hot reload for content changes
+npm run test       # Tests
+npm run lint       # Lint, fixing what it can
 ```
 
-Then visit http://localhost:3000.
+Then visit http://localhost:3000. `npm start`, a dev server that reloads on content changes, is broken: see
+[#25](https://github.com/johnmathews/tech-blog/issues/25).
 
 ## Build and deploy
 
 ```bash
-npm run build      # Next.js build + sitemap + Algolia search index
+npx next build     # Build the site
 ```
 
-Push to `main` to deploy to Vercel. Pushes to other branches trigger preview builds.
+Merging to `main` deploys to production on Vercel. Each pull request gets a preview build.
 
-## Search and sitemap
-
-```bash
-npm run aux        # Regenerate sitemap + Algolia index without a full build
-```
-
-These also run automatically as part of `npm run build`.
-
-## Chatbot
-
-An AI chatbot at [/chat](https://johnmathews.is/chat) answers questions about the blog content using OpenAI embeddings stored in Supabase.
+Vercel runs `npm run build`, which also writes the sitemap and updates the live Algolia search index. Avoid it on a
+development machine: it uploads to the same index whenever the Algolia keys are in the shell (`.envrc`) or in `.env`.
 
 ```bash
-npm run scrape     # Scrape the live site for training data
-npm run embed      # Generate OpenAI embeddings and upload to Supabase
-npm run chat       # Run scrape + embed together
+npm run buildSitemap      # Sitemap only
+npm run buildSearchIndex  # Live search index only
 ```
 
 ## Keyboard shortcuts
 
-- `?` — show keyboard shortcuts
-- `Cmd+K` or `/` — search
-- `j`/`k` — scroll down/up
-- Usage metrics at [/metrics](https://johnmathews.is/metrics)
+- `?` shows the keyboard shortcuts
+- `Cmd+K` or `/` opens search
+- `j` and `k` scroll down and up
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [CSS and design](docs/css-and-design.md)
+- [Keyboard shortcuts](docs/keyboard-shortcuts.md)
+- [Migration guide](docs/migration-guide.md), with the reason for each dependency override
+- [Dependency upgrade run book](run-books/dependency-upgrade.md)
+- [Development journal](journal/)

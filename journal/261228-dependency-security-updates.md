@@ -35,9 +35,26 @@ waited since May and June.
 
 ## Found on the way
 
-Both predate this work, as a build of the previous commit showed:
+These predate this work, as a build of the previous commit showed:
 
 - **Search shows no results.** Algolia returns them, but `components/AutoComplete.js` passes React's
   `createRoot` where the search library expects a render function.
 - **`npm start` crashes at once.** `scripts/next-remote-watch.js` imports `commander` without declaring it,
   and gets a version that no longer has the method it calls.
+- **Post dates use the reader's timezone** (#26), so `/posts` logs a React error when it differs from the build's.
+
+Search is #24 and `npm start` is #25.
+
+## Documentation corrected afterwards
+
+- `README.md` still described Next.js 13 and the chatbot, which April's upgrade removed.
+- `CLAUDE.md` said that Vercel reads `.nvmrc`. Vercel's documentation names only the project setting and
+  `engines.node`. The project setting itself was not checked.
+- Several documents said that the search upload reads its keys from `.env.local`. It reads the shell or `.env`.
+- `CLAUDE.md` and `docs/architecture.md` described a Fuse.js fallback search. Nothing imports `fuse.js`.
+
+## What is deliberately not done
+
+- The three bugs above. Each has its own issue.
+- `engines.node` is not set, because it would change the version production builds with.
+- Automatic grouped updates and a GitHub Actions check. Both were suggested to John.

@@ -61,7 +61,7 @@ npm audit            # No known vulnerabilities
 ```
 
 Use `npx next build` on a development machine. `npm run build` also runs `scripts/searchCache.js`, which
-uploads to the live Algolia index when `.env.local` is present.
+uploads to the live Algolia index whenever the keys are in the shell (`.envrc`) or in `.env`.
 
 ### Compare the generated pages
 
