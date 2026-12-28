@@ -7,7 +7,8 @@ export default function Footer() {
         <div className="flex space-x-2 text-sm text-gray-500 dark:text-gray-400">
           <div>{siteMetadata.author}</div>
           <div>{` • `}</div>
-          <div>{`© ${new Date().getFullYear()}`}</div>
+          {/* the page may have been built last year */}
+          <div suppressHydrationWarning>{`© ${new Date().getFullYear()}`}</div>
         </div>
       </div>
     </footer>

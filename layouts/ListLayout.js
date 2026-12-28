@@ -7,7 +7,7 @@ export default function ListLayout({ title, posts, filterSnippets = true }) {
       return
     }
     const dt = new Date(frontMatter.date)
-    const year = dt.getFullYear()
+    const year = dt.getUTCFullYear()
     if (year in groupsOfPosts) {
       groupsOfPosts[year].push(frontMatter)
     } else {
