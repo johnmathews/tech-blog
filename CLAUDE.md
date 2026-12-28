@@ -91,7 +91,7 @@ See `docs/css-and-design.md` for full documentation.
 
 ```yaml
 title: string # required
-date: string # ISO date
+date: string # ISO date, read as UTC
 tags: [string]
 category: string # "technical" or "technical.snippet"
 draft: boolean # true excludes from build and sitemap

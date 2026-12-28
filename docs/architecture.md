@@ -16,6 +16,13 @@ Category normalization is handled by `normalizeCategory()` in `lib/mdx.js` -- a 
 frontmatter can be strings or arrays; the normalizer converts separators (`/`, `,`, `>`) to dots and
 always returns an array.
 
+### Dates
+
+Post dates are read and shown in UTC, on the build server and in the browser, so every reader sees the same date.
+`lib/utils/parsePostDate.js` reads a front matter date: `new Date()` would read `2023-01-23 10:15` in the machine's
+own timezone. `lib/utils/formatDate.js` shows one. Use these two for any post date: a date that differs between
+the server and the browser makes React rebuild the page.
+
 ## State Management
 
 Global UI state uses React Context (`components/ContextProvider.js`) with `useReducer` (`lib/reducer.js`).
@@ -126,8 +133,9 @@ Both Vercel components are rendered in `pages/_app.js` and require no configurat
 - Framework: Vitest (`npm run test`)
 - Tests cover: category normalization (`normalizeCategory()`), state reducer, the CSP allowing
   Cloudflare Web Analytics (`tests/csp.test.js`), the beacon on every page (`tests/beacon.test.js`),
-  the size given to local images in posts (`tests/remarkImgToJsx.test.js`), and the search box
-  (`tests/autoComplete.test.js`)
+  the size given to local images in posts (`tests/remarkImgToJsx.test.js`), the search box
+  (`tests/autoComplete.test.js`), post dates in several timezones (`tests/postDates.test.js`), links inside
+  links in posts (`tests/postLinks.test.js`), and the footer of a page built last year (`tests/footer.test.js`)
 - A test that renders a component starts with `// @vitest-environment jsdom`. `vitest.config.js` reads JSX in `.js`
   files and knows the `@/` import alias
 - Linting: ESLint + Prettier with pre-commit hook (Husky + lint-staged)

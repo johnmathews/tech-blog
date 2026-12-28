@@ -7,6 +7,7 @@ import { BlogSEO } from '@/components/SEO'
 import Image from '@/components/Image'
 import siteMetadata from '@/data/siteMetadata'
 import ScrollTop from '@/components/ScrollTop'
+import formatDate from '@/lib/utils/formatDate'
 import { useTheme } from 'next-themes'
 import dynamic from 'next/dynamic'
 
@@ -106,9 +107,7 @@ export default function PostLayout({ frontMatter, authorDetails, children }) {
                     </div>
                   </div>
                   <div className="mt-12 font-serif text-lg font-semibold text-gray-600 lg:text-2xl dark:text-gray-200">
-                    <time dateTime={date}>
-                      {new Date(date).toLocaleDateString(siteMetadata.locale, postDateTemplate)}
-                    </time>
+                    <time dateTime={date}>{formatDate(date, postDateTemplate)}</time>
                   </div>
                 </header>
                 <div
