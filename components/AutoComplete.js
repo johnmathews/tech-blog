@@ -77,7 +77,7 @@ export default function Autocomplete(props) {
       // number of search results
       getSources({ query }) {
         // nothing typed yet: 'No posts found' would be wrong
-        if (!query) return []
+        if (!query.trim()) return []
         return [
           {
             sourceId: 'id',

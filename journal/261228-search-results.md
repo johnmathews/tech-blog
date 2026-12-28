@@ -35,7 +35,8 @@ because jsdom has no layout.
 
 The tests can now import components: `vitest.config.js` reads JSX in `.js` files and knows the `@/` alias.
 
-## Known limit
+## Known limits
 
-Choosing a recent search closes the panel until Algolia answers, then opens it again. The library does this, and
-on a slow connection it shows.
+- Choosing a recent search closes the panel until Algolia answers, then opens it again. The library does this,
+  and on a slow connection it shows.
+- When Algolia can't be reached, the panel keeps what it last showed, with no error message.

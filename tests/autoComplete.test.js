@@ -144,6 +144,10 @@ describe('search box', () => {
     expect(input()).not.toBeNull()
     expect(document.querySelector('.aa-Source')).toBeNull()
 
+    type('  ')
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(document.querySelector('.aa-Source')).toBeNull()
+
     type('python')
     await vi.waitFor(() => expect(results()).toHaveLength(2))
   })
