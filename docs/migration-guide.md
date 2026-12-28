@@ -151,14 +151,14 @@ changes needed more than that:
 
 ### Linting
 
-ESLint moved from 8 to 10, and `eslint-config-next` from 15 to 16. ESLint 9 has had no support since July 2026.
+ESLint moved from 8 to 10, and `eslint-config-next` from 15 to 16. ESLint 9 has had no support since August 2026.
 
 - `eslint.config.mjs` replaces `.eslintrc.js` and `.eslintignore`, which ESLint 10 no longer reads.
 - `npm run lint` runs `eslint --fix .` in place of `next lint`, which Next.js 16 removes.
 - The new React rules reported old code. Three lines are correct as they are, and each has a comment that turns
   the rule off and says why: `KeyboardShortcuts.js`, `MDXComponents.js` and `ThemeSwitch.tsx`.
 - Three ESLint plugins don't list ESLint 10 as supported yet. `.npmrc` lets npm install them anyway, and
-  `tests/eslintConfig.test.js` checks that their rules work.
+  `tests/eslintConfig.test.js` checks that a rule from each of them works.
 
 ### Overrides
 

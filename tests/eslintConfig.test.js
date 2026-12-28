@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { ESLint } from 'eslint'
 
-// `next build` does not lint, so the pre-commit hook is the only place these rules run.
+// Next.js 16 does not lint during a build, so the pre-commit hook is the only place these rules run.
 const eslint = new ESLint()
 
 async function rulesReported(code, filePath) {
@@ -10,22 +10,34 @@ async function rulesReported(code, filePath) {
   return result.messages.map((message) => message.ruleId)
 }
 
-describe('eslint.config.mjs', () => {
+// Loading every plugin takes a few seconds, and longer on a busy machine
+describe('eslint.config.mjs', { timeout: 30_000 }, () => {
   it('reports a problem from each set of rules', async () => {
     const code = `import { useEffect } from 'react'
 
-export default function Page({ open }) {
+function Page({ open, posts }) {
   if (open) {
     useEffect(() => {}, [])
   }
-  return <a href="/posts/">{missing}  </a>
+  return (
+    <a href="/posts/">
+      <img src="/cover.png" />
+      {posts.map((post) => <b>{post.title}</b>)}
+      {missing}
+    </a>
+  )
 }
+
+export default { Page }
 `
     expect(await rulesReported(code, 'pages/example.js')).toEqual(
       expect.arrayContaining([
         'no-undef',
         'react-hooks/rules-of-hooks',
         '@next/next/no-html-link-for-pages',
+        'react/jsx-key',
+        'jsx-a11y/alt-text',
+        'import/no-anonymous-default-export',
         'prettier/prettier',
       ])
     )

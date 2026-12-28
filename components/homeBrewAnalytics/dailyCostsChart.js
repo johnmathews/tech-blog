@@ -63,17 +63,14 @@ const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     const date = new Date(label)
     const formattedDate = date.toLocaleDateString(siteMetadata.locale, dateTemplate)
-    const totalCost = payload.reduce((total, p) => total + p.value, 0)
+    const costs = payload.filter((p) => p.value != 0)
+    const totalCost = costs.reduce((total, p) => total + p.value, 0)
     return (
       <div className="custom-tooltip border-2 bg-blue-600 p-3 text-gray-100">
         <p className="date font-bold">{`${formattedDate}`}</p>
-        {payload.map((p) => {
-          if (p.value == 0) {
-            return null
-          } else {
-            return <p key={p}>{`${p.dataKey}: €${p.value}`}</p>
-          }
-        })}
+        {costs.map((p) => (
+          <p key={p}>{`${p.dataKey}: €${p.value}`}</p>
+        ))}
         <p>{`Total: €${totalCost.toFixed(2)}`}</p>
       </div>
     )
