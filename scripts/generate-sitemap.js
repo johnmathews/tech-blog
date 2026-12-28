@@ -53,7 +53,6 @@ const sitemapRoute = require('./sitemapRoute')
     parser: 'html',
   })
 
-  // eslint-disable-next-line no-sync
   fs.writeFileSync('public/sitemap.xml', formatted)
 
   console.log('✅  Sitemap updated!')

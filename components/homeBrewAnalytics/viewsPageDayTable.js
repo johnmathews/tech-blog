@@ -19,15 +19,12 @@ export default function ViewsPageDayTable({ data }) {
       } else if (j === 'page') {
         dataRow['page'] = data[i][j]
       } else if (j === 'country_count') {
-        var value = 0
         if (data[i][j] == null) {
-          value = 'unknown'
           dataRow['country_count'] = null
         } else {
-          value = data[i][j]
-          value = value.replaceAll('(', '[').replaceAll(')', ']').replaceAll("'", '"')
-          value = JSON.parse(value)
-          dataRow['country_count'] = value
+          dataRow['country_count'] = JSON.parse(
+            data[i][j].replaceAll('(', '[').replaceAll(')', ']').replaceAll("'", '"')
+          )
         }
       } else if (j === 'views') {
         dataRow['views'] = parseInt(data[i][j])

@@ -142,4 +142,6 @@ Both Vercel components are rendered in `pages/_app.js` and require no configurat
 - `tests/scripts.test.js` checks that the source files, and the scripts behind npm commands, use only packages that
   `package.json` declares
 - `tests/sitemapRoute.test.js` checks how a file path becomes a sitemap address
-- Linting: ESLint + Prettier with pre-commit hook (Husky + lint-staged)
+- `tests/eslintConfig.test.js` checks that `eslint.config.mjs` still reports a problem from each set of rules
+- Linting: ESLint + Prettier. `npm run lint` covers the whole repository, and the pre-commit hook (Husky +
+  lint-staged) covers the staged files

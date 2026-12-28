@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import styles from './answer.module.css'
 
 interface AnswerProps {
@@ -6,13 +6,8 @@ interface AnswerProps {
 }
 
 export const Answer: React.FC<AnswerProps> = ({ text }) => {
-  const [words, setWords] = useState<string[]>([])
-
-  useEffect(() => {
-    const placeholder = '<NEWLINE>'
-    const words = text.replace(/\n/g, ` ${placeholder} `).split(/\s+/)
-    setWords(words)
-  }, [text])
+  const placeholder = '<NEWLINE>'
+  const words = text.replace(/\n/g, ` ${placeholder} `).split(/\s+/)
 
   return (
     <div id="AnswerContainer">

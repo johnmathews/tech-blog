@@ -81,7 +81,7 @@ See `docs/css-and-design.md` for full documentation.
 ## Code Style
 
 - Prettier: single quotes, no semicolons, 100 char width, Tailwind class sorting
-- ESLint: `eslint-config-next` + `eslint-config-prettier`
+- ESLint 10 with a flat config, `eslint.config.mjs`: `eslint-config-next` + `eslint-plugin-prettier`
 - Pre-commit hook (Husky + lint-staged) auto-lints and formats staged files
 - Mixed JS/TS codebase (mostly JS, strict mode disabled)
 - Components: PascalCase filenames, default exports

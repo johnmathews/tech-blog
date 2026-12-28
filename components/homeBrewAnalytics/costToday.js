@@ -59,16 +59,7 @@ export default function CostToday({ fetcher, url }) {
   if (!data) return <div>Cost data is loading...</div>
 
   const dailyCosts = JSON.parse(data.daily_costs)
-  const index = dailyCosts.index
   const tax = dailyCosts.tax
-
-  // an array of dates in ascending order (most recent date last)
-  let dateLabels = []
-  for (const i in Object.keys(index)) {
-    const value = index[i]
-    dateLabels.push(new Date(value))
-  }
-  dateLabels = dateLabels.sort((a, b) => b.date - a.date)
 
   let datasets = []
   for (const i in Object.keys(dailyCosts)) {
