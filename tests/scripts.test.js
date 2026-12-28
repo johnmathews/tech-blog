@@ -7,9 +7,9 @@ const pkg = JSON.parse(read('package.json'))
 const declared = { ...pkg.dependencies, ...pkg.devDependencies }
 
 const commands = Object.entries(pkg.scripts).flatMap(([name, command]) =>
-  [...command.matchAll(/\.\/scripts\/[\w.-]+/g)].map(([path]) => [
+  [...command.matchAll(/(?:\.\/)?(scripts\/[\w.-]+)/g)].map(([, path]) => [
     name,
-    `${path.slice(2).replace(/\.js$/, '')}.js`,
+    `${path.replace(/\.js$/, '')}.js`,
   ])
 )
 

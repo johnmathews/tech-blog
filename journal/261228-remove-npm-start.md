@@ -11,8 +11,8 @@ refresh shows an edited post.
 ## Cause of the crash
 
 `scripts/next-remote-watch.js` used `commander`, `chalk`, `chokidar` and `express`, which `package.json` never
-declared. It got whatever version another package brought in, and a newer `commander` no longer had the method
-it calls. `tests/scripts.test.js` now fails when a script behind an npm command uses an undeclared package.
+declared. It got whatever version another package brought in, and a newer `commander` exports something else, so
+the first call failed. `tests/scripts.test.js` now fails when a script behind an npm command uses an undeclared package.
 
 ## What went
 
