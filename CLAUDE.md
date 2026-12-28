@@ -102,8 +102,9 @@ layout: string # layout component name (e.g. "PostLayout")
 
 ## Node Version
 
-Managed via `.nvmrc` (currently Node 22). Vercel reads this file for builds. Locally, use `nvm use` or `fnm use` to
-match.
+`.nvmrc` (currently Node 22) sets the version for local work: use `nvm use` or `fnm use` to match. Vercel does not
+use that file. It takes the version from the project's settings, or from `engines.node` in `package.json`, which is
+not set.
 
 ## Environment Variables
 
