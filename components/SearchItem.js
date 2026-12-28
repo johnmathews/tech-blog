@@ -15,7 +15,7 @@ export default function SearchItem({ hit, components }) {
   }
   var options = { year: 'numeric', month: 'long', timeZone: 'UTC' }
 
-  var _date = parsePostDate(hit.date)
+  var _date = parsePostDate(hit.date || undefined)
   try {
     var date = new Intl.DateTimeFormat('en', options).format(_date)
   } catch (error) {

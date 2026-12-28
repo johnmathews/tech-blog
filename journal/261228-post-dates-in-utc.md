@@ -14,14 +14,21 @@ see another day.
    call. Search results show the month in UTC.
 2. `lib/utils/parsePostDate.js` reads front matter dates as UTC. The posts write dates in ten shapes, and
    `new Date()` reads most of them in the machine's timezone. A build in another timezone gave other dates.
-3. `/posts` groups by the UTC year. A post dated 1 January was under the wrong year for readers in America.
+3. `/posts` groups by the UTC year. A post dated 1 January would be under the wrong year for readers in
+   America.
 
 ## `/snippets`
 
 It logged the same error in every timezone, for another reason. The embedded tweet in
 `lightning-network-point-of-sale` had a bare address as the text of a link. Markdown made that a second link
 inside the first, which is invalid HTML. Writing the text as `{'https://...'}` stops it, and
-`tests/postLinks.test.js` finds any new case.
+`tests/postLinks.test.js` looks for new cases in every post.
+
+## The footer
+
+The footer's year is written when the site is built. From 1 January until the next deploy, every page would have
+logged the same React error, because the browser expected the new year. React now accepts the difference: the
+footer shows the old year until the next deploy.
 
 ## How it was checked
 
