@@ -130,4 +130,5 @@ Both Vercel components are rendered in `pages/_app.js` and require no configurat
   (`tests/autoComplete.test.js`)
 - A test that renders a component starts with `// @vitest-environment jsdom`. `vitest.config.js` reads JSX in `.js`
   files and knows the `@/` import alias
+- `tests/scripts.test.js` checks that the scripts behind npm commands use only packages that `package.json` declares
 - Linting: ESLint + Prettier with pre-commit hook (Husky + lint-staged)

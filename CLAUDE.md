@@ -11,8 +11,7 @@ keyboard-driven navigation. Deployed on Vercel. Uses React 19 and Tailwind CSS v
 
 ```bash
 # Development
-npm run dev          # Next.js dev server (Turbopack)
-npm run start        # Broken, see issue #25. Dev server with hot reload for content changes in ./data
+npm run dev          # Next.js dev server (Turbopack). Refresh the page after editing a post
 
 # Build (runs: next build -> generate sitemap -> update Algolia search index)
 npm run build
@@ -65,7 +64,7 @@ Layout components in `layouts/` wrap page content: `PostLayout`, `ListLayout`, `
 ### State & Search
 
 - React Context for UI state (keyboard navigation mode, filters)
-- Search: Algolia with autocomplete UI. There is no fallback: `fuse.js` is installed but nothing imports it
+- Search: Algolia with autocomplete UI. There is no fallback
 
 ### Keyboard Shortcuts
 

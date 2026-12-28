@@ -12,8 +12,7 @@ npm run test       # Tests
 npm run lint       # Lint, fixing what it can
 ```
 
-Then visit http://localhost:3000. `npm start`, a dev server that reloads on content changes, is broken: see
-[#25](https://github.com/johnmathews/tech-blog/issues/25).
+Then visit http://localhost:3000. After editing a post, refresh the page to see the change.
 
 ## Build and deploy
 
