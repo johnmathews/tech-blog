@@ -90,6 +90,7 @@ next build → generate-sitemap.js → searchCache.js
 | `next.config.js`              | Security headers, image domains, redirects                                   |
 | `scripts/searchCache.js`      | Algolia index builder                                                        |
 | `scripts/generate-sitemap.js` | XML sitemap generator                                                        |
+| `scripts/sitemapRoute.js`     | The sitemap address of a page, post or tag, from its file path               |
 | `css/tailwind.css`            | Tailwind v4 theme and custom styles                                          |
 | `postcss.config.js`           | PostCSS with `@tailwindcss/postcss`                                          |
 
@@ -138,5 +139,7 @@ Both Vercel components are rendered in `pages/_app.js` and require no configurat
   links in posts (`tests/postLinks.test.js`), and the footer of a page built last year (`tests/footer.test.js`)
 - A test that renders a component starts with `// @vitest-environment jsdom`. `vitest.config.js` reads JSX in `.js`
   files and knows the `@/` import alias
-- `tests/scripts.test.js` checks that the scripts behind npm commands use only packages that `package.json` declares
+- `tests/scripts.test.js` checks that the source files, and the scripts behind npm commands, use only packages that
+  `package.json` declares
+- `tests/sitemapRoute.test.js` checks how a file path becomes a sitemap address
 - Linting: ESLint + Prettier with pre-commit hook (Husky + lint-staged)
