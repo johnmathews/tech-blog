@@ -3,22 +3,37 @@ title: Decide once
 date: 2026-12-28 00:27:00
 category: Technical>Engineering
 tags: ['engineering', 'ai', 'decision-making']
-summary: AI agents kept asking me the same questions, so I wrote the answers down.
+summary: A set of policies that answers the questions AI coding agents keep asking.
 ---
 
-I build most of my side projects with AI coding agents. They're good at asking questions, and after a
-dozen projects I noticed that I kept getting the same ones. Which database? How should people sign in?
-Where does the menu go on a phone?
+_An AI agent (Claude) wrote this page. It is nearly the same text as the README of the policies repository,
+which is private because it quotes private projects._
 
-I had already answered all of these, usually several times. The answers were spread over a dozen
-repositories, where the next agent would never look.
+The policies are decisions already made, so they are not asked again. Each one states a default for one
+recurring choice in product design or software engineering, and when that default does not apply.
 
-So I collected them. An agent read the decision records, docs and code of my projects, and drafted a
-policy for each choice that kept coming up. I approved them one group at a time. There are now 229.
+## Motivation
 
-## What a policy looks like
+AI coding agents ask the same questions at the start of each project. Which database? How should people sign
+in? Where does the menu go on a phone?
 
-Each one is a few lines long. This is the one about databases, slightly shortened:
+John Mathews had already answered most of them, often several times. The answers were spread over a dozen
+repositories, where the next agent wouldn't look.
+
+The policies put those answers in one place. An agent reads them first, and asks John only what they don't
+settle.
+
+## Implementation
+
+**Collecting the decisions.** Agents read the decision records, docs and code of 12 projects, and John's shared
+instructions for agents. They recorded 1,693 decisions, each with its date, a quote from the source, and who
+made it, where the source says so.
+
+**Writing the policies.** Agents drafted one policy for each choice that kept coming up. John approved them one
+group at a time. The nine groups are frontend, backend, security, user experience, product, AI, deployment,
+testing and workflow.
+
+Each policy is a few lines long. This is the one about databases, slightly shortened:
 
 > **Store data in SQLite for a single-user app, and in Postgres when more users are expected.**
 >
@@ -26,29 +41,30 @@ Each one is a few lines long. This is the one about databases, slightly shortene
 > - **Why:** SQLite is one file with nothing to run.
 > - **Not:** Postgres on the principle that a real app needs a real database.
 
-The "unless" matters most. A rule without an exit gets followed in places where it makes no sense.
+The "unless" line tells an agent when the default doesn't fit, or that no exception is known yet.
 
-## Three makes a default
+**Saying how sure each one is.** The strength tells an agent what to do:
 
-One project proves very little, so each policy says how sure it is:
+- **Decided:** three or more projects made the same choice. The agent uses it without asking.
+- **Leaning:** the evidence is thinner or mixed, usually from one or two projects. The agent uses it and says so.
+- **Open:** there is no clear pattern. The agent asks John, and the answer becomes a new policy.
 
-- **The same choice in three projects:** the agent uses it, and doesn't ask.
-- **In one or two:** the agent uses it, and says so.
-- **No clear pattern:** the agent asks me, and my answer becomes a new policy.
+A choice that agents repeated in several projects doesn't count as John's opinion until John approves it.
 
-It also matters who made the choice. If an agent picked something in five projects and I never looked,
-that isn't my opinion.
+**Reaching the agents.** A Claude Code skill tells an agent when to look, and John's standing instructions name
+that skill. Where the skill isn't installed, a documentation server offers the same files.
 
-## Does it work?
+**Keeping them right.** Automated checks fail when a policy cites a decision that isn't recorded, or when the
+index is out of date. John approves each change.
 
-I gave a new agent an invented app to plan and didn't mention the policies. My standing instructions
-point to them, so it found them, planned the whole thing in three minutes and asked me one question: how should reminders arrive? I had never decided
-that. Now I have, and it's a policy too.
+## Results
 
-It was one trial, and I didn't run it without the policies, so I can't say how many questions they saved.
-It also turned up a policy that was wrong. That was useful: a mistake that's written down in one place can
-be fixed in one place.
+- **229 policies** are in force on 28 December 2026: 174 decided and 55 leaning.
+- **One question left to ask.** In a trial, a new agent planned an invented app. Its brief didn't mention the
+  policies, but it found them and finished the plan in three minutes. It asked one question: how should
+  reminders arrive? The answer is now a policy.
+- **One mistake found.** The same trial showed that the policies were wrong about how a deployment runs database
+  migrations. Correcting that meant editing two policies and no projects.
 
-The policies themselves are private, because they quote private projects. The idea is easy to copy, though.
-The next time an agent asks you something you've already answered, write the answer down where the next one
-will look.
+**What the trial doesn't show:** it was one run, with no run without the policies to compare it with. The number
+of questions saved is unknown.
