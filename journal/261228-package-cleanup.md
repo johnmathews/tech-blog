@@ -8,7 +8,7 @@
   (GHSA-wp8c-jm64-5g84). Only the tests use it. GitHub dismissed the alert by itself because it is a development
   package, so the open alerts did not show it; `npm audit` did.
 - **Declared:** `js-yaml` and `mdast-util-to-string`. `lib/` imported them, but they were installed only because other
-  packages need them. `tests/scripts.test.js` now checks every source file for this.
+  packages need them. `tests/scripts.test.js` now checks the code folders for this.
 - **Removed, because nothing used them:** `builtin-modules`, `file-loader`, `lodash`, `source-map-loader`, `styled-jsx`,
   `ts-loader`, `ts-node`, `tsx` and `webpack`. Next.js has its own webpack and `styled-jsx`, and `recharts` brings its
   own `lodash`.
