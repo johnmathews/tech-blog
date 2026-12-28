@@ -45,7 +45,7 @@ Upgrade in this order to minimize cascading issues:
 
 1. Install the new version
 2. Check `npm run dev` starts
-3. Check `npm run build` completes
+3. Check `npx next build` completes
 4. Fix any compilation errors before moving to the next package
 
 ## Post-Upgrade Verification
@@ -54,10 +54,24 @@ Upgrade in this order to minimize cascading issues:
 
 ```bash
 npm run dev          # Dev server starts
-npm run build        # Production build completes
-npm run lint         # No lint errors
-npm run test         # Tests pass (if configured)
+npx next build       # Production build completes
+npm run lint         # No lint errors (rewrites files, so read the diff afterwards)
+npm run test         # Tests pass
+npm audit            # No known vulnerabilities
 ```
+
+Use `npx next build` on a development machine. `npm run build` also runs `scripts/searchCache.js`, which
+uploads to the live Algolia index when `.env.local` is present.
+
+### Compare the generated pages
+
+The tests render no pages. Comparing the generated HTML covers every post at once:
+
+1. Build before the upgrade and copy `.next/server/pages` somewhere outside the repository.
+2. Build after the upgrade.
+3. Compare the `.html` files, ignoring the `buildId` and the hashed names under `/_next/static/`.
+
+Look at each page that differs in a browser, in light and dark mode.
 
 ### Visual verification
 
@@ -129,5 +143,9 @@ The main branch remains untouched throughout.
    changing their API (see reakeys v2). Always test actual functionality, not just
    that the code compiles.
 
-5. **Stale references.** After removing a feature (e.g., chatbot), search for
+5. **Overrides that npm ignores.** npm keeps a nested version already in `package-lock.json` even when a
+   new entry in `overrides` rules it out. `npm ls <package>` then reports it as `invalid`. Delete that entry
+   from `package-lock.json` and its folder from `node_modules`, then run `npm install`.
+
+6. **Stale references.** After removing a feature (e.g., chatbot), search for
    remaining references: menu items, keyboard shortcuts, nav links, CLAUDE.md.

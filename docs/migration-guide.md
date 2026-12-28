@@ -1,7 +1,8 @@
 # Migration Guide: Next.js 15 + React 19 + Tailwind v4
 
 This document records the major dependency upgrade performed in April 2026 and serves as a
-reference for future upgrades.
+reference for future upgrades. [December 2026 update](#december-2026-update) covers the overrides in
+`package.json`.
 
 ## Version Changes
 
@@ -135,3 +136,31 @@ After a major upgrade, verify:
 8. Inline code has proper contrast in both light and dark modes
 9. `npm run build` completes successfully
 10. `npm run lint` passes
+
+## December 2026 update
+
+Every dependency moved to its newest version within the existing ranges, and Next.js to 15.5.31. These
+changes needed more than that:
+
+| Package    | Before | After   | Notes                                                                    |
+| ---------- | ------ | ------- | ------------------------------------------------------------------------ |
+| image-size | 1.2    | 2.4     | Takes the file's bytes, not its path; see `lib/remark-img-to-jsx.js`     |
+| katex      | 0.16   | 0.18    | Now a direct dependency, because `pages/_app.js` imports its stylesheet  |
+| sharp      | 0.33   | removed | Nothing imports it. Next.js installs its own copy for image optimisation |
+
+### Overrides
+
+Some packages pin an old version of a dependency. The `overrides` field in `package.json` replaces it:
+
+| Override                                        | Pinned by                 | Remove when                                                      |
+| ----------------------------------------------- | ------------------------- | ---------------------------------------------------------------- |
+| `katex` (same version as the direct one)        | rehype-katex, remark-math | both accept katex 0.18                                           |
+| `postcss` under `next` (same as the direct one) | next                      | next depends on postcss 8.5.23 or newer                          |
+| `postcss-selector-parser`                       | @tailwindcss/typography   | it depends on 6.1.6 or newer                                     |
+| `uuid`                                          | mdx-bundler               | it depends on uuid 11.1.1 or newer                               |
+| `toml`                                          | remark-mdx-frontmatter 4  | mdx-bundler uses remark-mdx-frontmatter 6, which has no `toml`   |
+| `prismjs`                                       | refractor 3               | the notebook viewer uses refractor 5 or newer                    |
+| `css-select` and `css-what`                     | svgo 3                    | @svgr/webpack uses an svgo that depends on css-what 8.1 or newer |
+
+The katex override matters for more than security. KaTeX 0.18 renamed its CSS classes, so the version that
+generates the HTML must match the version that supplies the stylesheet.

@@ -112,10 +112,23 @@ Required in `.env.local`:
 - `ALGOLIA_ADMIN_API_KEY`, `ALGOLIA_INDEX_NAME` -- search indexing (used by `searchCache.js`)
 - `NEXT_PUBLIC_ALGOLIA_APP_ID`, `NEXT_PUBLIC_ALGOLIA_SEARCH_KEY` -- client-side search (falls back to hardcoded defaults)
 
+## Shipping
+
+- **Lands by:** pull request
+- **Who merges:** the agent
+- **Environments:**
+  - production (https://johnmathews.is): Vercel deploys every push to `main`.
+    Check: `gh api "repos/johnmathews/tech-blog/commits/main/status" --jq '.state'`, then load the site
+  - preview: Vercel deploys every pull request, behind the Vercel login. Check: `gh pr checks <number>`
+
+There is no GitHub Actions workflow, so the tests and lint run only in the pre-commit hook. Run them, and
+`npx next build`, before opening a pull request. Do not run `npm run build` locally: it uploads to the live
+Algolia index.
+
 ## Documentation
 
 - `docs/architecture.md` -- system architecture overview
-- `docs/migration-guide.md` -- dependency upgrade process and decisions
+- `docs/migration-guide.md` -- dependency upgrade process and decisions, and why each `overrides` entry exists
 - `docs/css-and-design.md` -- CSS architecture, dark mode, design changes
 - `docs/keyboard-shortcuts.md` -- keyboard shortcut implementation details
 - `run-books/dependency-upgrade.md` -- step-by-step upgrade process
