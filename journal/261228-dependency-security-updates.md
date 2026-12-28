@@ -50,6 +50,8 @@ Search is #24 and `npm start` is #25.
 - `README.md` still described Next.js 13 and the chatbot, which April's upgrade removed.
 - `CLAUDE.md` said that Vercel reads `.nvmrc`. Vercel's documentation names only the project setting and
   `engines.node`. The project setting itself was not checked.
+- Several documents said that the search upload reads its keys from `.env.local`. It reads the shell or `.env`.
+- `CLAUDE.md` and `docs/architecture.md` described a Fuse.js fallback search. Nothing imports `fuse.js`.
 
 ## What is deliberately not done
 

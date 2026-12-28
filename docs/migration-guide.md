@@ -134,7 +134,7 @@ After a major upgrade, verify:
 6. Algolia search opens with `/` or `cmd+k`
 7. Code fences render with syntax highlighting (Prism xonokai theme)
 8. Inline code has proper contrast in both light and dark modes
-9. `npm run build` completes successfully
+9. `npx next build` completes successfully (`npm run build` also uploads to the live search index)
 10. `npm run lint` passes
 
 ## December 2026 update

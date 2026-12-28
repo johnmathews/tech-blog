@@ -38,8 +38,7 @@ for full documentation.
 
 ## Search
 
-- **Primary:** Algolia with `@algolia/autocomplete-js` (`components/AutoComplete.js`)
-- **Fallback:** Fuse.js client-side search (no external calls)
+- **Search box:** Algolia with `@algolia/autocomplete-js` (`components/AutoComplete.js`)
 - **Build-time indexing:** `scripts/searchCache.js` reads all posts and uploads to Algolia
 
 ## Styling
@@ -123,5 +122,6 @@ Both Vercel components are rendered in `pages/_app.js` and require no configurat
 
 - Framework: Vitest (`npm run test`)
 - Tests cover: category normalization (`normalizeCategory()`), state reducer, the CSP allowing
-  Cloudflare Web Analytics (`tests/csp.test.js`), and the beacon on every page (`tests/beacon.test.js`)
+  Cloudflare Web Analytics (`tests/csp.test.js`), the beacon on every page (`tests/beacon.test.js`), and
+  the size given to local images in posts (`tests/remarkImgToJsx.test.js`)
 - Linting: ESLint + Prettier with pre-commit hook (Husky + lint-staged)

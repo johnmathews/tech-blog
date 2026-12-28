@@ -24,7 +24,7 @@ npx next build     # Build the site
 Merging to `main` deploys to production on Vercel. Each pull request gets a preview build.
 
 Vercel runs `npm run build`, which also writes the sitemap and updates the live Algolia search index. Avoid it on a
-development machine, because it uploads to the same index when `.env.local` holds the Algolia keys.
+development machine: it uploads to the same index whenever the Algolia keys are in the shell (`.envrc`) or in `.env`.
 
 ```bash
 npm run buildSitemap      # Sitemap only

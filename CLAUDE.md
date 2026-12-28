@@ -12,7 +12,7 @@ keyboard-driven navigation. Deployed on Vercel. Uses React 19 and Tailwind CSS v
 ```bash
 # Development
 npm run dev          # Next.js dev server (Turbopack)
-npm run start        # Dev server with socket.io hot reload for content changes in ./data
+npm run start        # Broken, see issue #25. Dev server with hot reload for content changes in ./data
 
 # Build (runs: next build -> generate sitemap -> update Algolia search index)
 npm run build
@@ -65,8 +65,7 @@ Layout components in `layouts/` wrap page content: `PostLayout`, `ListLayout`, `
 ### State & Search
 
 - React Context for UI state (keyboard navigation mode, filters)
-- Primary search: Algolia with autocomplete UI
-- Fallback search: Fuse.js (client-side, no external calls)
+- Search: Algolia with autocomplete UI. There is no fallback: `fuse.js` is installed but nothing imports it
 
 ### Keyboard Shortcuts
 
@@ -108,9 +107,8 @@ not set.
 
 ## Environment Variables
 
-Required in `.env.local`:
-
-- `ALGOLIA_ADMIN_API_KEY`, `ALGOLIA_INDEX_NAME` -- search indexing (used by `searchCache.js`)
+- `ALGOLIA_ADMIN_API_KEY`, `ALGOLIA_INDEX_NAME` -- search indexing. `searchCache.js` reads them from the shell (`.envrc`)
+  or `.env`, not from `.env.local`
 - `NEXT_PUBLIC_ALGOLIA_APP_ID`, `NEXT_PUBLIC_ALGOLIA_SEARCH_KEY` -- client-side search (falls back to hardcoded defaults)
 
 ## Shipping
@@ -124,7 +122,7 @@ Required in `.env.local`:
 
 There is no GitHub Actions workflow, so the tests and lint run only in the pre-commit hook. Run them, and
 `npx next build`, before opening a pull request. Do not run `npm run build` locally: it uploads to the live
-Algolia index.
+Algolia index, in any folder, whenever `.envrc` has put the keys in the shell.
 
 ## Documentation
 
