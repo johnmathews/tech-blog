@@ -170,6 +170,10 @@ uses quality 75, and none is that small.
 The text, links, images, metadata and data of all 560 pages are the same as on version 15. A page loads about 7% more
 JavaScript (327 kB in place of 305 kB for `/posts`), because Turbopack splits the files differently.
 
+Readers need Chrome 111, Edge 111, Firefox 111 or Safari 16.4, all from March 2023, or newer. In an older browser the
+text stays readable, but the scripts may not load, and then search, the menu, the theme button and the shortcuts don't
+work.
+
 ### Linting
 
 ESLint moved from 8 to 10, and `eslint-config-next` from 15 to 16. ESLint 9 has had no support since August 2026.
